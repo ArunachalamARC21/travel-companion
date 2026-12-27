@@ -1,37 +1,52 @@
 # Travel Companion
 
-An Android travel app for India: place suggestions, routes by vehicle, turn-by-turn, offline maps,
-songs and a voice companion.
+An Android app for travelling in India, made with scooty and car rides in mind.
 
 © 2026 Arunachalam AR C. See [LICENSE](LICENSE).
 
-## You need
+## What it does
 
-- Android Studio (it brings the JDK and the Android SDK)
-- An Android phone, Android 8 or newer, with a 64-bit ARM processor
-- A free Gemini API key from https://aistudio.google.com/apikey
-- Optional, for songs: a Spotify Premium account and a client ID from https://developer.spotify.com/dashboard
+- Suggests places to go that suit your vehicle, your likes and the time you have
+- Picks a route for your scooty, bike or car, with food, breaks and night-ban warnings
+- Keeps a trip's map on the phone, for places with no signal
+- Talks with you hands-free, and can guide you turn by turn to a stop it suggests
+- Shows emergency numbers, petrol bunks and mechanics under **Need help**
 
-## Run it
+## Just try it
+
+You need an Android phone (Android 8 or newer, 64-bit ARM, which most recent phones are).
+
+1. Open [Releases](https://github.com/ArunachalamARC21/travel-companion/releases/latest) on your phone and download the `.apk` file.
+2. Tap it. Android asks you to allow installs from your browser; allow it. You may see an "unknown app" warning.
+3. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
+4. In the app, open **Profile > Gemini key** and paste it.
+5. Open **Profile > Preferences** and set your home town. It starts as New Delhi.
+
+Without a key you still get places (ranked on the phone) and routes. The voice companion needs the key.
+
+**Songs don't work in this APK.** Spotify needs its own setup for each build, so for songs you have to build the app yourself (see below).
+
+**Found a wrong place or road rule?** [Open an issue](https://github.com/ArunachalamARC21/travel-companion/issues).
+
+## For developers
+
+You need Android Studio (it brings the JDK and the Android SDK).
 
 1. Clone this repository and open the folder in Android Studio.
 2. Copy the lines of `local.properties.example` into `local.properties` and fill in your keys.
-3. Connect your phone with USB debugging on, then press **Run**.
+3. Connect your phone with USB debugging on, then press **Run**. Or run `./gradlew installDebug`.
 
-Or from a terminal: `./gradlew installDebug`.
-
-Without a Gemini key, places are ranked on the phone and the AI features say a key is needed.
-You can also add a key inside the app: **Profile > Gemini key**.
+If you installed the APK from Releases, uninstall it first: your build is signed with a different key.
 
 ### Spotify
 
+Songs need a Spotify Premium account and a client ID from the [developer dashboard](https://developer.spotify.com/dashboard).
 In your Spotify app's settings, add the redirect URI `com.travelassistant://spotify`, the Android
 package `com.travelassistant` and the SHA-1 of your signing key (`./gradlew signingReport`).
 Only users you add to your Spotify app can sign in.
 
-## Before you use it
+## Before you rely on it
 
-- It starts with New Delhi as the home town. Change it under **Profile > Preferences**.
 - Place, route and town searches use free public OpenStreetMap servers. Keep use light, and put your
   own contact or app name in `USER_AGENT` if you publish a build.
 - Night bans, access rules and famous places listed in the code cover parts of Tamil Nadu and Kerala.

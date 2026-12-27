@@ -1,5 +1,6 @@
 package com.travelassistant.ui
 
+import com.travelassistant.BuildConfig
 import com.travelassistant.companion.GeminiSpeech
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.travelassistant.companion.CompanionPage
@@ -115,7 +116,11 @@ internal fun ProfileScreen(
                 Page.CONTACTS to "${profile.contacts.size} contacts, ${profile.mechanics.size} mechanics",
                 Page.SPOTIFY to if (songs.account == Account.SIGNED_IN) "Connected" else "Not connected",
                 Page.COMPANION to "Saved conversations",
-                Page.GEMINI to if (profile.geminiKey.isBlank()) "Built-in key" else "Your own key",
+                Page.GEMINI to when {
+                    profile.geminiKey.isNotBlank() -> "Your own key"
+                    BuildConfig.GEMINI_API_KEY.isNotBlank() -> "Built-in key"
+                    else -> "Not added"
+                },
                 Page.APPEARANCE to profile.appearance.label,
                 Page.DATA to "Export and import",
             )
@@ -187,6 +192,10 @@ internal fun SpotifyPageOpener(songs: SongsViewModel) {
 
 @Composable
 internal fun SpotifyAccount(songs: SongsViewModel) {
+    if (BuildConfig.SPOTIFY_CLIENT_ID.isBlank()) {
+        Text("Songs need your own Spotify setup. This build has none; see the project page on GitHub.")
+        return
+    }
     when (songs.account) {
         Account.SIGNED_OUT -> Button(onClick = songs::signIn) { Text("Connect Spotify") }
         Account.SIGN_IN_AGAIN -> {
@@ -309,8 +318,11 @@ private fun Contacts(title: String, list: List<Contact>, onChange: (List<Contact
 private fun GeminiKey(profile: Profile, store: ProfileStore) {
     var key by remember { mutableStateOf("") }
     Text(
-        if (profile.geminiKey.isBlank()) "The key built into the app is in use."
-        else "Your own key is in use. It stays on this phone.",
+        when {
+            profile.geminiKey.isNotBlank() -> "Your own key is in use. It stays on this phone."
+            BuildConfig.GEMINI_API_KEY.isNotBlank() -> "The key built into the app is in use."
+            else -> "No key yet. Get a free one at aistudio.google.com/apikey and paste it below."
+        },
     )
     OutlinedTextField(
         key, { key = it }, label = { Text("Your Gemini API key") }, singleLine = true,
