@@ -1,0 +1,14 @@
+local.properties
+.gradle/
+build/
+.idea/
+*.iml
+.kotlin/
+*.apk
+
+# Road files built on the laptop
+offline-data/
+tools/.venv/
+icon_preview.png
+__pycache__/
+app/google-services.json

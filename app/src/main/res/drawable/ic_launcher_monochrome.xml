@@ -1,0 +1,22 @@
+<!-- Made by tools/make_icon.py from the shapes in app_icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.10144" android:scaleY="0.10144"
+        android:translateX="2.062" android:translateY="2.125">
+        <path android:pathData="M 512 206 C 646 206 754 314 754 448 C 754 570 646 704 530 809 C 520 818 504 818 494 809 C 378 704 270 570 270 448 C 270 314 378 206 512 206 Z" android:strokeColor="#FF000000" android:strokeWidth="30"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 438 298 C 470 278 508 312 586 292" android:strokeColor="#FF000000" android:strokeWidth="22"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 410 338 C 458 308 514 354 614 320" android:strokeColor="#FF000000" android:strokeWidth="22"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 438 370 C 470 350 508 384 586 364" android:strokeColor="#FF000000" android:strokeWidth="22"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 272 470 C 335 448 405 478 504 491" android:strokeColor="#FF000000" android:strokeWidth="20"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 548 489 C 618 468 690 446 752 468" android:strokeColor="#FF000000" android:strokeWidth="20"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M 431.4 442 C 446.6 411.4 477.8 392 512 392 C 546.2 392 577.4 411.4 592.6 442 C 562 450 540 470 512 472 C 482 468 458 450 431.4 442 Z" android:fillColor="#FF000000" />
+        <path android:pathData="M 532 489 C 484 508 444 532 454 566 C 466 602 548 612 540 650 C 532 690 470 712 448 744 C 486 768 525 765 564 752 C 576 716 628 690 628 644 C 626 590 520 582 504 552 C 490 526 512 506 548 489 Z" android:fillColor="#FF000000" />
+    </group>
+</vector>

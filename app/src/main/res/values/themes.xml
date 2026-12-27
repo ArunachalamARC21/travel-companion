@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Shown while the app starts. Android 12 and later draws its own splash with the icon. -->
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>
