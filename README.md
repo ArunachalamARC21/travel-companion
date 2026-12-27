@@ -4,6 +4,12 @@ An Android app for travelling in India, made with scooty and car rides in mind.
 
 © 2026 Arunachalam AR C. See [LICENSE](LICENSE).
 
+| Places | Route | Trip |
+|---|---|---|
+| <img src="docs/places.png" width="240" alt="Suggested places near New Delhi"> | <img src="docs/route.png" width="240" alt="Route from New Delhi to Sultanpur National Park on the map"> | <img src="docs/trip.png" width="240" alt="Saved trip with its map and weather"> |
+
+<img src="docs/place-to-route.gif" width="240" alt="From a suggested place to its route">
+
 ## What it does
 
 - Suggests places to go that suit your vehicle, your likes and the time you have
